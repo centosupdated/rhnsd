@@ -2,10 +2,14 @@ Summary: Spacewalk query daemon
 License: GPLv2
 Group: System Environment/Base
 Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.gz
+Patch0: rhnsd-5.0.13-1-to-rhnsd-5.0.13-2-el7.patch
+Patch1: rhnsd-5.0.13-2-el7-to-rhnsd-5.0.13-3-el7.patch
+Patch2: rhnsd-5.0.13-3-el7-to-rhnsd-5.0.13-4-el7.patch
+Patch3: rhnsd-5.0.13-4-el7-to-rhnsd-5.0.13-5-el7.patch
 URL:     https://fedorahosted.org/spacewalk
 Name: rhnsd
 Version: 5.0.13
-Release: 3%{?dist}
+Release: 5%{?dist}
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires: gettext
@@ -44,9 +48,13 @@ your machine, and runs any actions.
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 %build
-make -f Makefile.rhnsd %{?_smp_mflags} CFLAGS="%{optflags}"
+make -f Makefile.rhnsd %{?_smp_mflags} CFLAGS="-pie -fPIE -Wl,-z,relro,-z,now %{optflags}"
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -138,11 +146,21 @@ rm -fr $RPM_BUILD_ROOT
 %doc LICENSE
 
 %changelog
-* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 5.0.13-3
-- Mass rebuild 2014-01-24
-
-* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 5.0.13-2
-- Mass rebuild 2013-12-27
+* Thu Jun 25 2015 Grant Gainey 5.0.13-5
+- Bump release to get past weirdness in brew-tags (ggainey@redhat.com)
+- Related: #1138939 - up2date and systemid files are managed by rhnsd itself,
+  no need to break init script if they do not exist (jdobes@redhat.com)
+- Related: #1092518 - PIE+RELRO for rhnsd (mkollar@redhat.com)
+- Revert changes in order to clean up tagging issues with brew
+  (ggainey@redhat.com)
+- Automatic commit of package [rhnsd] minor release [5.0.13-4-el7].
+  (ggainey@redhat.com)
+- Bump release to get past weirdness in brew-tags (ggainey@redhat.com)
+- Automatic commit of package [rhnsd] minor release [5.0.13-2-el7].
+  (ggainey@redhat.com)
+- Resolves: #1138939 - up2date and systemid files are managed by rhnsd itself,
+  no need to break init script if they do not exist (jdobes@redhat.com)
+- Resolves: #1092518 - PIE+RELRO for rhnsd (mkollar@redhat.com)
 
 * Mon Jun 17 2013 Michael Mraka <michael.mraka@redhat.com> 5.0.13-1
 - removed old CVS/SVN version ids

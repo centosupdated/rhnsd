@@ -1,5 +1,5 @@
 diff --git a/rhnsd.spec b/rhnsd.spec
-index 89bde9d..9a3cf87 100644
+index 89bde9d..e925d39 100644
 --- a/rhnsd.spec
 +++ b/rhnsd.spec
 @@ -5,7 +5,7 @@ Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.
@@ -7,7 +7,7 @@ index 89bde9d..9a3cf87 100644
  Name: rhnsd
  Version: 5.0.13
 -Release: 2%{?dist}
-+Release: 3%{?dist}
++Release: 4%{?dist}
  BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
  
  BuildRequires: gettext
@@ -15,8 +15,8 @@ index 89bde9d..9a3cf87 100644
  %doc LICENSE
  
  %changelog
-+* Wed Jun 24 2015 Grant Gainey 5.0.13-3
-+- 
++* Thu Jun 25 2015 Grant Gainey 5.0.13-4
++- Bump release to get past weirdness in brew-tags (ggainey@redhat.com)
 +
  * Wed Jun 24 2015 Grant Gainey 5.0.13-2
  - Resolves: #1138939 - up2date and systemid files are managed by rhnsd itself,

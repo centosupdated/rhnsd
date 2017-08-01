@@ -3,13 +3,14 @@ License: GPLv2
 Group: System Environment/Base
 Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.gz
 Patch0: rhnsd-5.0.13-1-to-rhnsd-5.0.13-2-el7.patch
-Patch1: rhnsd-5.0.13-2-el7-to-rhnsd-5.0.13-3-el7.patch
-Patch2: rhnsd-5.0.13-3-el7-to-rhnsd-5.0.13-4-el7.patch
-Patch3: rhnsd-5.0.13-4-el7-to-rhnsd-5.0.13-5-el7.patch
+Patch1: rhnsd-5.0.13-2-el7-to-rhnsd-5.0.13-4-el7.patch
+Patch2: rhnsd-5.0.13-4-el7-to-rhnsd-5.0.13-5-el7.patch
+Patch3: rhnsd-5.0.13-5-el7-to-rhnsd-5.0.13-6-el7.patch
+Patch4: rhnsd-5.0.13-6-el7-to-rhnsd-5.0.13-7-el7.patch
 URL:     https://fedorahosted.org/spacewalk
 Name: rhnsd
 Version: 5.0.13
-Release: 5%{?dist}
+Release: 7%{?dist}
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires: gettext
@@ -52,6 +53,7 @@ your machine, and runs any actions.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
 
 %build
 make -f Makefile.rhnsd %{?_smp_mflags} CFLAGS="-pie -fPIE -Wl,-z,relro,-z,now %{optflags}"
@@ -146,6 +148,13 @@ rm -fr $RPM_BUILD_ROOT
 %doc LICENSE
 
 %changelog
+* Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-7
+- Resolves: #1409562 - fix BZ IDs in spec file (galt@redhat.com)
+
+* Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-6
+- 1409562 - RHEL7 rhnsd reload doesn't work (jdostal@redhat.com)
+- 1409562 - Reboot loop - rhn_check, rhnsd (jdostal@redhat.com)
+
 * Thu Jun 25 2015 Grant Gainey 5.0.13-5
 - Bump release to get past weirdness in brew-tags (ggainey@redhat.com)
 - Related: #1138939 - up2date and systemid files are managed by rhnsd itself,

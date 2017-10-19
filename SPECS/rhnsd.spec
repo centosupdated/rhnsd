@@ -7,10 +7,11 @@ Patch1: rhnsd-5.0.13-2-el7-to-rhnsd-5.0.13-4-el7.patch
 Patch2: rhnsd-5.0.13-4-el7-to-rhnsd-5.0.13-5-el7.patch
 Patch3: rhnsd-5.0.13-5-el7-to-rhnsd-5.0.13-6-el7.patch
 Patch4: rhnsd-5.0.13-6-el7-to-rhnsd-5.0.13-7-el7.patch
+Patch5: rhnsd-5.0.13-7-el7-to-rhnsd-5.0.13-7.1-el7.patch
 URL:     https://fedorahosted.org/spacewalk
 Name: rhnsd
 Version: 5.0.13
-Release: 7%{?dist}
+Release: 7.1%{?dist}
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires: gettext
@@ -54,6 +55,7 @@ your machine, and runs any actions.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
 
 %build
 make -f Makefile.rhnsd %{?_smp_mflags} CFLAGS="-pie -fPIE -Wl,-z,relro,-z,now %{optflags}"
@@ -148,6 +150,9 @@ rm -fr $RPM_BUILD_ROOT
 %doc LICENSE
 
 %changelog
+* Tue Sep 12 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-7.1
+- Resolves: #1489119 - change permissions for rhnsd.pid (galt@redhat.com)
+
 * Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-7
 - Resolves: #1409562 - fix BZ IDs in spec file (galt@redhat.com)
 

@@ -8,10 +8,12 @@ Patch2: rhnsd-5.0.13-4-el7-to-rhnsd-5.0.13-5-el7.patch
 Patch3: rhnsd-5.0.13-5-el7-to-rhnsd-5.0.13-6-el7.patch
 Patch4: rhnsd-5.0.13-6-el7-to-rhnsd-5.0.13-7-el7.patch
 Patch5: rhnsd-5.0.13-7-el7-to-rhnsd-5.0.13-7.1-el7.patch
+Patch6: rhnsd-5.0.13-7.1-el7-to-rhnsd-5.0.13-7.2-el7.patch
+Patch7: rhnsd-5.0.13-7.2-el7-to-rhnsd-5.0.13-7.3-el7.patch
 URL:     https://fedorahosted.org/spacewalk
 Name: rhnsd
 Version: 5.0.13
-Release: 7.1%{?dist}
+Release: 7.3%{?dist}
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires: gettext
@@ -56,6 +58,8 @@ your machine, and runs any actions.
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
+%patch7 -p1
 
 %build
 make -f Makefile.rhnsd %{?_smp_mflags} CFLAGS="-pie -fPIE -Wl,-z,relro,-z,now %{optflags}"
@@ -150,6 +154,14 @@ rm -fr $RPM_BUILD_ROOT
 %doc LICENSE
 
 %changelog
+* Tue Oct 31 2017 Tomas Kasparek <tkasparek@redhat.com> 5.0.13-7.3
+- Resolves: #1506910 - umask(0) does not reset to default umask
+  (tkasparek@redhat.com)
+
+* Tue Oct 31 2017 Tomas Kasparek <tkasparek@redhat.com> 5.0.13-7.2
+- Resolves: #1506911 - close and reopen syslog when redirecting child output
+  (martin.matuska@axelspringer.de)
+
 * Tue Sep 12 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-7.1
 - Resolves: #1489119 - change permissions for rhnsd.pid (galt@redhat.com)
 

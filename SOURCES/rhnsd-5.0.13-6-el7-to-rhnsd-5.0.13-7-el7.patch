@@ -1,0 +1,28 @@
+diff --git a/rhnsd.spec b/rhnsd.spec
+index f893a8d..333a555 100644
+--- a/rhnsd.spec
++++ b/rhnsd.spec
+@@ -5,7 +5,7 @@ Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.
+ URL:     https://fedorahosted.org/spacewalk
+ Name: rhnsd
+ Version: 5.0.13
+-Release: 6%{?dist}
++Release: 7%{?dist}
+ BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+ 
+ BuildRequires: gettext
+@@ -138,9 +138,12 @@ rm -fr $RPM_BUILD_ROOT
+ %doc LICENSE
+ 
+ %changelog
++* Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-7
++- Resolves: #1409562 - fix BZ IDs in spec file (galt@redhat.com)
++
+ * Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-6
+-- 1260527 RHEL7 rhnsd reload doesn't work (jdostal@redhat.com)
+-- 1260527,1409570 - Reboot loop - rhn_check, rhnsd (jdostal@redhat.com)
++- 1409562 - RHEL7 rhnsd reload doesn't work (jdostal@redhat.com)
++- 1409562 - Reboot loop - rhn_check, rhnsd (jdostal@redhat.com)
+ 
+ * Thu Jun 25 2015 Grant Gainey 5.0.13-5
+ - Bump release to get past weirdness in brew-tags (ggainey@redhat.com)

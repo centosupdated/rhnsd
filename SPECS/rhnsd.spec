@@ -1,19 +1,19 @@
 Summary: Spacewalk query daemon
 License: GPLv2
 Group: System Environment/Base
-Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.gz
+Source0: https://github.com/spacewalkproject/spacewalk/archive/%{name}-%{version}.tar.gz
 Patch0: rhnsd-5.0.13-1-to-rhnsd-5.0.13-2-el7.patch
 Patch1: rhnsd-5.0.13-2-el7-to-rhnsd-5.0.13-4-el7.patch
 Patch2: rhnsd-5.0.13-4-el7-to-rhnsd-5.0.13-5-el7.patch
 Patch3: rhnsd-5.0.13-5-el7-to-rhnsd-5.0.13-6-el7.patch
 Patch4: rhnsd-5.0.13-6-el7-to-rhnsd-5.0.13-7-el7.patch
-Patch5: rhnsd-5.0.13-7-el7-to-rhnsd-5.0.13-7.1-el7.patch
-Patch6: rhnsd-5.0.13-7.1-el7-to-rhnsd-5.0.13-7.2-el7.patch
-Patch7: rhnsd-5.0.13-7.2-el7-to-rhnsd-5.0.13-7.3-el7.patch
-URL:     https://fedorahosted.org/spacewalk
+Patch5: rhnsd-5.0.13-7-el7-to-rhnsd-5.0.13-8-el7.patch
+Patch6: rhnsd-5.0.13-8-el7-to-rhnsd-5.0.13-9-el7.patch
+Patch7: rhnsd-5.0.13-9-el7-to-rhnsd-5.0.13-10-el7.patch
+URL:     https://github.com/spacewalkproject/spacewalk
 Name: rhnsd
 Version: 5.0.13
-Release: 7.3%{?dist}
+Release: 10%{?dist}
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires: gettext
@@ -154,16 +154,22 @@ rm -fr $RPM_BUILD_ROOT
 %doc LICENSE
 
 %changelog
-* Tue Oct 31 2017 Tomas Kasparek <tkasparek@redhat.com> 5.0.13-7.3
-- Resolves: #1506910 - umask(0) does not reset to default umask
+* Thu Oct 19 2017 Tomas Kasparek <tkasparek@redhat.com> 5.0.13-10
+- Resolves: #1503955 - upstream project has migrated to github
   (tkasparek@redhat.com)
 
-* Tue Oct 31 2017 Tomas Kasparek <tkasparek@redhat.com> 5.0.13-7.2
-- Resolves: #1506911 - close and reopen syslog when redirecting child output
-  (martin.matuska@axelspringer.de)
+* Mon Oct 09 2017 Tomas Kasparek <tkasparek@redhat.com> 5.0.13-9
+- Related: #1499793 - revert previous reboot loop changes
+  (tkasparek@redhat.com)
+- Resolves: #1499793 - Revert "1260527 RHEL7 rhnsd reload doesn't work"
+  (tkasparek@redhat.com)
 
-* Tue Sep 12 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-7.1
-- Resolves: #1489119 - change permissions for rhnsd.pid (galt@redhat.com)
+* Wed Sep 20 2017 Tomas Kasparek <tkasparek@redhat.com> 5.0.13-8
+- Resolves: #1480306 - change permissions for rhnsd.pid (grinrag@gmail.com)
+- Resolves: #1489989 - umask(0) does not reset to default umask
+  (tkasparek@redhat.com)
+- Resolves: #1475039 - close and reopen syslog when redirecting child output
+  (martin.matuska@axelspringer.de)
 
 * Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 5.0.13-7
 - Resolves: #1409562 - fix BZ IDs in spec file (galt@redhat.com)
